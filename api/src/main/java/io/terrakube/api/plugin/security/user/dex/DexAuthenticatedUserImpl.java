@@ -46,11 +46,10 @@ public class DexAuthenticatedUserImpl implements AuthenticatedUser {
 
     @Override
     public boolean isServiceAccount(User user) {
-        log.debug("isServiceAccount/PAT {}", getSecurityPrincipal(user).getTokenAttributes().get("iss").equals("Terrakube") || getSecurityPrincipal(user).getTokenAttributes().get("iss").equals("TerrakubeInternal"));
-        boolean isFederated = isFederatedAccount(user);
-        if (isFederated)
-            return true;
-        return getSecurityPrincipal(user).getTokenAttributes().get("iss").equals("Terrakube") || getSecurityPrincipal(user).getTokenAttributes().get("iss").equals("TerrakubeInternal");
+        Object issuer = getSecurityPrincipal(user).getTokenAttributes().get("iss");
+        boolean terrakubeIssued = "Terrakube".equals(issuer) || "TerrakubeInternal".equals(issuer);
+        log.debug("isServiceAccount/PAT {}", terrakubeIssued);
+        return terrakubeIssued || isFederatedAccount(user);
     }
 
     @Override
