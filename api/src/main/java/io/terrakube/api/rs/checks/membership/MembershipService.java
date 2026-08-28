@@ -25,8 +25,9 @@ public class MembershipService {
 
     public boolean checkMembership(User user, List<Team> teamList) {
         boolean isFederatedAccount = authenticatedUser.isFederatedAccount(user);
+        boolean isServiceAccount = authenticatedUser.isServiceAccount(user);
         for (Team team : teamList) {
-            if (authenticatedUser.isServiceAccount(user)) {
+            if (isServiceAccount) {
                 String applicationName = authenticatedUser.getApplication(user);
                 if (groupService.isServiceMember(user, team.getName())) {
                     log.debug("application {} is member of {}", applicationName, team.getName());
@@ -48,8 +49,9 @@ public class MembershipService {
     }
 
     public boolean checkLimitedMembership(User user, List<Access> teamList) {
+        boolean isServiceAccount = authenticatedUser.isServiceAccount(user);
         for (Access team : teamList) {
-            if (authenticatedUser.isServiceAccount(user)) {
+            if (isServiceAccount) {
                 String applicationServiceName = authenticatedUser.getApplication(user);
                 if (groupService.isServiceMember(user, team.getName())) {
                     log.debug("application service {} is member of {}", applicationServiceName, team.getName());
@@ -67,8 +69,9 @@ public class MembershipService {
     }
 
     public boolean checkProjectMembership(User user, List<ProjectAccess> accessList, Function<ProjectAccess, Boolean> permissionCheck) {
+        boolean isServiceAccount = authenticatedUser.isServiceAccount(user);
         for (ProjectAccess access : accessList) {
-            if (authenticatedUser.isServiceAccount(user)) {
+            if (isServiceAccount) {
                 String applicationServiceName = authenticatedUser.getApplication(user);
                 if (groupService.isServiceMember(user, access.getName()) && permissionCheck.apply(access)) {
                     log.debug("application service {} has project-level access via {}", applicationServiceName, access.getName());
